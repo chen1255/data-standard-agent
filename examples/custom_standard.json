@@ -1,0 +1,40 @@
+{
+  "name": "学生信息标准",
+  "version": "1.0.0",
+  "description": "自定义标准示例：通过 JSON 文件加载，无需修改代码（参赛时按赛题替换）。",
+  "fields": [
+    {
+      "name": "student_id",
+      "type": "string",
+      "aliases": ["学号", "学生编号", "sid"],
+      "required": true,
+      "unique": true,
+      "pattern": "^STU-\\d{6}$",
+      "description": "学号，格式 STU-000001"
+    },
+    {
+      "name": "student_name",
+      "type": "string",
+      "aliases": ["姓名", "学生姓名", "name"],
+      "required": true,
+      "description": "学生姓名"
+    },
+    {
+      "name": "grade",
+      "type": "string",
+      "aliases": ["年级", "grade"],
+      "required": false,
+      "enum_values": ["大一", "大二", "大三", "大四"],
+      "description": "年级标准枚举"
+    },
+    {
+      "name": "score",
+      "type": "float",
+      "aliases": ["成绩", "分数", "score"],
+      "required": false,
+      "min_value": 0,
+      "max_value": 100,
+      "description": "成绩，0-100"
+    }
+  ]
+}
